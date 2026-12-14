@@ -9,18 +9,23 @@ const bundle = () => {
   return new Promise(async (resolve, reject) => {
     const injectedConfig = await getInjectedConfig(webpackConfig);
 
-    webpack(injectedConfig).run((err, stats) => {
-      if (err) {
-        return reject(err);
-      }
+    const compiler = webpack(injectedConfig);
 
-      if (stats.hasErrors()) {
-        showStatsErrors(stats);
+    compiler.run((err, stats) => {
+      // filesystem-кэш webpack записывается на диск только при закрытии компилятора
+      compiler.close(closeErr => {
+        if (err || closeErr) {
+          return reject(err || closeErr);
+        }
 
-        return reject(new Error('Webpack compilation errors'));
-      }
+        if (stats.hasErrors()) {
+          showStatsErrors(stats);
 
-      return resolve();
+          return reject(new Error('Webpack compilation errors'));
+        }
+
+        return resolve();
+      });
     });
   });
 };
