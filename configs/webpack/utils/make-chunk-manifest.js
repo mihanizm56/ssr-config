@@ -1,6 +1,11 @@
 import { getFormattedChunkGroup } from './get-formatted-chunk-group';
 
-export const makeChunkManifest = ({ chunkGroups, manifest, buildPath }) =>
+export const makeChunkManifest = ({
+  chunkGroups,
+  manifest,
+  buildPath,
+  withInlineCss,
+}) =>
   chunkGroups.reduce((acc, chunkGroup) => {
     const chunkGroupName = chunkGroup.name;
 
@@ -8,6 +13,7 @@ export const makeChunkManifest = ({ chunkGroups, manifest, buildPath }) =>
       chunks: chunkGroup.chunks,
       manifest,
       buildPath,
+      withInlineCss,
     });
 
     return {

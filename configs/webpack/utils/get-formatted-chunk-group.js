@@ -3,7 +3,12 @@
 import { readFileSync } from 'fs';
 import path from 'path';
 
-export const getFormattedChunkGroup = ({ chunks, manifest, buildPath }) => {
+export const getFormattedChunkGroup = ({
+  chunks,
+  manifest,
+  buildPath,
+  withInlineCss,
+}) => {
   return chunks.reduce(
     (acc, chunk) => {
       chunk.files.forEach(fileName => {
@@ -18,7 +23,7 @@ export const getFormattedChunkGroup = ({ chunks, manifest, buildPath }) => {
           } else {
             acc.css.push(filePath);
 
-            if (buildPath) {
+            if (withInlineCss) {
               acc.inlineCss.push({
                 href: filePath,
                 css: readFileSync(path.join(buildPath, filePath), 'utf-8'),

@@ -21,6 +21,7 @@ import common, {
   getStyleLoadersConfig,
   disabledProgress,
   getSWCLoader,
+  withInlineCss,
 } from './common.config';
 import { makeChunkManifest } from './utils/make-chunk-manifest';
 
@@ -88,7 +89,8 @@ export default {
           const chunkFiles = makeChunkManifest({
             chunkGroups: stats.compilation.chunkGroups,
             manifest,
-            buildPath: isProduction ? appPaths.build : null,
+            buildPath: appPaths.build,
+            withInlineCss,
           });
 
           fs.writeFileSync(chunkFileName, JSON.stringify(chunkFiles, null, 2));

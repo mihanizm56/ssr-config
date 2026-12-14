@@ -10,6 +10,7 @@ import { appPaths, packagePaths } from '../../utils/paths';
 export const getIsProduction = () => process.env.NODE_ENV === 'production';
 export const disabledProgress = process.env.DISABLE_PROGRESS === 'true';
 export const disabledSourceMap = process.env.DISABLE_SOURCEMAP === 'true';
+export const withInlineCss = process.env.INLINE_CSS === 'true';
 export const hashSize = process.env.HASH_CSS_SIZE
   ? Number(process.env.HASH_CSS_SIZE)
   : 3;
