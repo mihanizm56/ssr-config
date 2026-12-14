@@ -1,10 +1,10 @@
 /* eslint-disable import/no-extraneous-dependencies */
 
+import fs from 'fs';
 import path from 'path';
 import webpack from 'webpack';
 import ForkTsCheckerWebpackPlugin from 'fork-ts-checker-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
-import loaderUtils from 'loader-utils';
 import { appPaths, packagePaths } from '../../utils/paths';
 
 export const getIsProduction = () => process.env.NODE_ENV === 'production';
@@ -76,7 +76,6 @@ export const getStyleLoadersConfig = isNode => [
         exclude: reCssModuleRegex,
         rules: [
           { loader: MiniCssExtractPlugin.loader, options: {} },
-          { loader: 'cache-loader' },
           {
             loader: 'css-loader',
             options: {
@@ -104,7 +103,6 @@ export const getStyleLoadersConfig = isNode => [
     test: reCssModuleRegex,
     rules: [
       !isNode && { loader: MiniCssExtractPlugin.loader, options: {} },
-      { loader: 'cache-loader' },
       {
         loader: 'css-loader',
         options: {
@@ -133,7 +131,6 @@ export const getStyleLoadersConfig = isNode => [
     test: reSassModuleRegex,
     rules: [
       !isNode && { loader: MiniCssExtractPlugin.loader, options: {} },
-      { loader: 'cache-loader' },
       {
         loader: 'css-loader',
         options: {
@@ -186,14 +183,19 @@ export default {
   cache: {
     type: 'filesystem',
     compression: false,
-    version: loaderUtils.getHashDigest(
-      JSON.stringify(appPaths.packageJson),
-      'md5',
-      'base64',
-      10,
-    ),
     cacheDirectory: appPaths.appWebpackCache,
     store: 'pack',
+    buildDependencies: {
+      config: [
+        __filename,
+        appPaths.packageJson,
+        appPaths.packageLockJson,
+        path.resolve(
+          appPaths.root,
+          pkg['config-overrides-path'] || './config-overrides.js',
+        ),
+      ].filter(file => fs.existsSync(file)),
+    },
   },
 
   module: {

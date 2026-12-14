@@ -4,8 +4,7 @@
         "react-app",
         "airbnb",
         "plugin:prettier/recommended",
-        "plugin:security/recommended",
-        "plugin:testcafe/recommended"
+        "plugin:security/recommended"
     ],
     "parserOptions": {
         "ecmaVersion": 2018, // Allows for the parsing of modern ECMAScript features
@@ -20,8 +19,7 @@
         "import",
         "react-hooks",
         "security",
-        "unused-imports",
-        "testcafe"
+        "unused-imports"
     ],
     "rules": {
         "import/extensions": [

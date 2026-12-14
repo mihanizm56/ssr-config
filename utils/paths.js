@@ -22,6 +22,12 @@ export const appPaths = {
   packageLockJson: resolveApp('package-lock.json'),
   tsConfig: resolveApp('tsconfig.json'),
   configOverrides: resolveApp('config-overrides.js'),
+  appWebpackCache: path.join(
+    resolveApp('node_modules'),
+    '.cache',
+    'ssr-scripts',
+    'webpack',
+  ),
 };
 
 // Путь в пакете сборки

@@ -13,6 +13,13 @@ dotenv.config();
 const allowedCommands = ['build', 'start', 'build:analyse'];
 const command = process.argv[2];
 const prefix = path.resolve(__dirname, '../');
+const babelCachePath = path.join(
+  process.cwd(),
+  'node_modules',
+  '.cache',
+  'ssr-scripts',
+  'babel-register.json',
+);
 
 if (!command || !allowedCommands.includes(command)) {
   console.log(`Unknown command ${command}`);
@@ -21,7 +28,7 @@ if (!command || !allowedCommands.includes(command)) {
 }
 
 const result = spawn.sync(
-  `npx cross-env APP_CWD=${process.cwd()} npm run ${command} --prefix ${prefix}`,
+  `npx cross-env APP_CWD=${process.cwd()} BABEL_CACHE_PATH="${babelCachePath}" npm run ${command} --prefix ${prefix}`,
   { stdio: 'inherit', shell: true },
 );
 
