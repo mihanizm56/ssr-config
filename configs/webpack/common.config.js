@@ -107,7 +107,7 @@ export const getStyleLoadersConfig = isNode => [
         loader: 'css-loader',
         options: {
           modules: {
-            localIdentName: `[local]-[contenthash:${hashSize}`,
+            localIdentName: `[local]-[contenthash:${hashSize}]`,
             exportOnlyLocals: isNode,
             namedExport: false,
             exportLocalsConvention: 'as-is',
@@ -241,9 +241,6 @@ export default {
     reasons: !isProduction,
     timings: true,
     version: false,
-    // Скрываем ворнинги для mini-css-extract-plugin warnings о конфликтах в порядке стилей
-    warningsFilter: warning =>
-      /Conflicting order. Following module has been added/gm.test(warning),
     // Скрываем логи дочерних плагинов
     children: false,
   },

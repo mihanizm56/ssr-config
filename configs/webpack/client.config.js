@@ -14,7 +14,6 @@ import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
 import lightningcss from 'lightningcss';
 import browserslist from 'browserslist';
 import { appPaths } from '../../utils/paths';
-import { overrideWebpackRules } from '../../utils/override-webpack-rules';
 import common, {
   getIsProduction,
   isAnalyze,
@@ -51,18 +50,18 @@ export default {
   resolve: {
     ...common.resolve,
     fallback: {
-      fs: 'empty',
-      net: 'empty',
-      tls: 'empty',
+      fs: false,
+      net: false,
+      tls: false,
     },
   },
 
   module: {
     ...common.module,
     rules: [
+      ...common.module.rules,
       getSWCLoader(),
       ...getStyleLoadersConfig(false),
-      ...overrideWebpackRules(common.module.rules, rule => rule),
     ],
   },
 
