@@ -3,9 +3,7 @@
 
 import 'colors';
 
-import fs from 'fs';
 import webpack from 'webpack';
-import WebpackAssetsManifest from 'webpack-assets-manifest';
 import TerserPlugin from 'terser-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
@@ -22,7 +20,7 @@ import common, {
   getSWCLoader,
   withInlineCss,
 } from './common.config';
-import { makeChunkManifest } from './utils/make-chunk-manifest';
+import { ChunkManifestPlugin } from './utils/chunk-manifest-plugin';
 
 const isProduction = getIsProduction();
 
@@ -40,7 +38,6 @@ export default {
   output: {
     ...common.output,
     path: `${appPaths.root}/build/static/assets`,
-    allowOutside: [appPaths.build],
     filename: isProduction ? '[name].[chunkhash:16].js' : '[name].js',
     chunkFilename: isProduction
       ? '[name].[chunkhash:16].chunk.js'
@@ -76,29 +73,12 @@ export default {
       'process.env': JSON.stringify(process.env),
     }),
 
-    // Создание файла манифеста с ассетами (chunk-manifest.json)
-    // https://github.com/webdeveric/webpack-assets-manifest#options
-    new WebpackAssetsManifest({
-      output: `${appPaths.build}/asset-manifest.json`,
-      publicPath: true,
-      writeToDisk: true,
-      done: (manifest, stats) => {
-        const chunkFileName = `${appPaths.build}/chunk-manifest.json`;
-
-        try {
-          const chunkFiles = makeChunkManifest({
-            chunkGroups: stats.compilation.chunkGroups,
-            manifest,
-            buildPath: appPaths.build,
-            withInlineCss,
-          });
-
-          fs.writeFileSync(chunkFileName, JSON.stringify(chunkFiles, null, 2));
-        } catch (err) {
-          console.error(`ERROR: Cannot write ${chunkFileName}: `, err);
-          if (isProduction) process.exit(1);
-        }
-      },
+    // Создание манифеста чанков по группам (chunk-manifest.json) для SSR
+    new ChunkManifestPlugin({
+      output: `${appPaths.build}/chunk-manifest.json`,
+      buildPath: appPaths.build,
+      withInlineCss,
+      isProduction,
     }),
 
     new MiniCssExtractPlugin({

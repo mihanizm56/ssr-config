@@ -5,7 +5,7 @@ import path from 'path';
 
 export const getFormattedChunkGroup = ({
   chunks,
-  manifest,
+  getPublicPath,
   buildPath,
   withInlineCss,
 }) => {
@@ -16,7 +16,7 @@ export const getFormattedChunkGroup = ({
         const isCSS = fileName.endsWith('.css');
 
         if (isJS || isCSS) {
-          const filePath = manifest.getPublicPath(fileName);
+          const filePath = getPublicPath(fileName);
 
           if (isJS) {
             acc.js.push(filePath);

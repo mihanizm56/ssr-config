@@ -1,11 +1,11 @@
 {
   "name": "@mihanizm56/ssr-scripts",
-  "version": "0.7.0-beta.8",
+  "version": "0.7.0-beta.9",
   "bin": {
     "ssr-scripts": "./bin/ssr-scripts.js"
   },
   "engines": {
-    "node": ">=12.13.0"
+    "node": ">=22.11.0"
   },
   "scripts": {
     "build": "cross-env NODE_ENV=production babel-node scripts/run build --config-file ./configs/babel-node.config.js",
@@ -28,16 +28,16 @@
     "browserslist": "4.30.0",
     "colors": "1.4.0",
     "cross-env": "7.0.3",
-    "css-loader": "7.1.2",
-    "css-minimizer-webpack-plugin": "7.0.0",
+    "css-loader": "7.1.5",
+    "css-minimizer-webpack-plugin": "8.0.0",
     "dotenv": "8.2.0",
-    "@swc/core": "1.10.9",
-    "swc-loader": "0.2.6",
+    "@swc/core": "1.16.32",
+    "swc-loader": "0.2.7",
     "express": "4.21.2",
-    "fork-ts-checker-webpack-plugin": "9.0.2",
+    "fork-ts-checker-webpack-plugin": "9.2.4",
     "glob": "7.1.6",
-    "lightningcss": "1.29.1",
-    "mini-css-extract-plugin": "2.9.2",
+    "lightningcss": "1.33.0",
+    "mini-css-extract-plugin": "2.10.2",
     "mkdirp": "1.0.4",
     "null-loader": "4.0.1",
     "postcss": "8.5.35",
@@ -45,19 +45,18 @@
     "react-dev-utils": "12.0.1",
     "react-error-overlay": "6.1.0",
     "rimraf": "3.0.2",
-    "sass-loader": "16.0.5",
+    "sass-loader": "17.2.0",
     "style-loader": "4.0.0",
     "webpack": "5.114.4",
-    "webpack-assets-manifest": "5.2.1",
-    "webpack-bundle-analyzer": "4.10.2",
-    "webpack-dev-middleware": "7.4.2",
+    "webpack-bundle-analyzer": "5.4.3",
+    "webpack-dev-middleware": "8.9.1",
     "webpack-hot-middleware": "2.26.1",
     "webpack-node-externals": "3.0.0",
     "webpackbar": "7.0.0",
     "@pmmmwh/react-refresh-webpack-plugin": "0.5.15",
     "speed-measure-webpack-plugin": "1.5.0",
     "react-refresh": "0.16.0",
-    "terser-webpack-plugin": "5.3.11"
+    "terser-webpack-plugin": "5.6.1"
   },
   "devDependencies": {
     "@commitlint/cli": "11.0.0",

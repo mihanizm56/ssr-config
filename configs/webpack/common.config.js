@@ -48,7 +48,6 @@ export const getSWCLoader = isNode => ({
       jsc: {
         parser: {
           syntax: 'typescript',
-          dynamicImport: true,
           tsx: true,
         },
         transform: {
